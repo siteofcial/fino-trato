@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fino Trato Barbearia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Cores estileira: Vermelho Vivo, Preto e Grafite */
+        :root {
+            --bg-principal: #0d0e10;
+            --bg-bloco: #16181c;
+            --bg-card: #1f2228;
+            --vermelho: #e50914;
+            --vermelho-hover: #ff1e27;
+            --texto-principal: #ffffff;
+            --texto-resumo: #9ca3af;
+            --borda: #2d3139;
+            --radius: 12px;
+            --transicao: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar braba */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-principal); }
+        ::-webkit-scrollbar-thumb { background: var(--vermelho); border-radius: 4px; }
+
+        /* Menu fixo estilo App */
+        header {
+            background-color: rgba(13, 14, 16, 0.9);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+        }
+
+        .logo-branding {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--texto-principal);
+            text-decoration: none;
+        }
+        .logo-branding span {
+            color: var(--vermelho);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--texto-resumo);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transicao);
+        }
+
+        nav a:hover {
+            color: var(--vermelho);
+        }
+
+        /* --- NOVA DOBRA DE ABERTURA: Logo de fundo com as frases por cima --- */
+        .hero-section-luxury {
+            margin-top: 75px;
+            min-height: calc(85vh - 75px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: linear-gradient(rgba(13, 14, 16, 0.85), rgba(13, 14, 16, 0.95)), url('image_c696be.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain; /* Mantém a logo inteira sem cortar */
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section-luxury {
+                background-size: 85% auto; /* Ajusta o tamanho da logo no celular */
+                min-height: 70vh;
+            }
+        }
+
+        .slogan-box h1 {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.95;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+        .slogan-box h1 span {
+            color: var(--vermelho);
+        }
+
+        .sub-slogan {
+            font-size: 1.15rem;
+            color: var(--texto-principal);
+            margin-bottom: 35px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            font-weight: 500;
+        }
+
+        /* Botão Principal Vermelho */
+        .btn-agendar-vermelho {
+            background-color: var(--vermelho);
+            color: var(--texto-principal);
+            padding: 18px 45px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transicao);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(229, 9, 20, 0.4);
+        }
+
+        .btn-agendar-vermelho:hover {
+            background-color: var(--vermelho-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(229, 9, 20, 0.6);
+        }
+
+        /* Seções de Conteúdo */
+        section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .section-header p {
+            color: var(--vermelho);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        /* Filtros Interativos de Categoria */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-bloco);
+            border: 1px solid var(--borda);
+            color: var(--texto-resumo);
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicao);
+            border-radius: 30px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--vermelho);
+            color: var(--texto-principal);
+            background-color: var(--vermelho);
+        }
+
+        /* Cards de Serviços Modernos */
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card-servico {
+            background-color: var(--bg-bloco);
+            border: 1px solid var(--borda);
+            padding: 28px;
+            border-radius: var(--radius);
+            transition: var(--transicao);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-servico:hover {
+            border-color: var(--vermelho);
+            transform: scale(1.02);
+            background-color: var(--bg-card);
+        }
+
+        .servico-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .servico-header-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .servico-preco {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 1.8rem;
+            color: var(--vermelho);
+            font-weight: 900;
+        }
+
+        .card-servico p {
+            color: var(--texto-resumo);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Painel Interativo de Agendamento Rápido */
+        .simulador-box {
+            background-color: var(--bg-bloco);
+            border: 1px solid var(--borda);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 48px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            border-left: 4px solid var(--vermelho);
+        }
+
+        .simulador-box h3 {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .simulador-selectors {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 550px) {
+            .simulador-selectors { grid-template-columns: 1fr; }
+        }
+
+        .select-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .select-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--texto-resumo);
+        }
+
+        .select-group select {
+            background-color: var(--bg-principal);
+            border: 1px solid var(--borda);
+            color: var(--texto-principal);
+            padding: 12px;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicao);
+        }
+
+        .select-group select:focus {
+            border-color: var(--vermelho);
+        }
+
+        .simulador-resultado {
+            text-align: center;
+        }
+
+        /* Sobre & Horários */
+        .grid-sobre {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .sobre-info h3 {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .sobre-info p {
+            color: var(--texto-resumo);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .box-horarios {
+            background-color: var(--bg-bloco);
+            border: 1px solid var(--borda);
+            padding: 32px;
+            border-radius: var(--radius);
+        }
+
+        .box-horarios h4 {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--vermelho);
+        }
+
+        .lista-horarios li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--borda);
+            font-size: 0.95rem;
+        }
+        .lista-horarios li:last-child { border-bottom: none; }
+        .lista-horarios li span:first-child { color: var(--texto-resumo); }
+        .lista-horarios li span:last-child { color: var(--texto-principal); font-weight: 700; }
+
+        /* Rodapé Prático */
+        footer {
+            background-color: #08090a;
+            border-top: 1px solid var(--borda);
+            padding: 60px 24px 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h5 {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--texto-resumo);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-decoration: none;
+            transition: var(--transicao);
+        }
+
+        .footer-col a:hover { color: var(--vermelho); }
+
+        .mapa-dark {
+            width: 100%;
+            height: 180px;
+            border: 1px solid var(--borda);
+            filter: grayscale(1) invert(0.92) contrast(1.2);
+            border-radius: 8px;
+        }
+
+        .copyright-area {
+            text-align: center;
+            border-top: 1px solid var(--borda);
+            padding-top: 24px;
+            color: #4b5563;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .grid-sobre { grid-template-columns: 1fr; gap: 32px; }
+            .slogan-box h1 { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            section { padding: 48px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-branding">FINO <span>TRATO</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#servicos">Cortes</a></li>
+                    <li><a href="#sobre">A Barbearia</a></li>
+                    <li><a href="#localizacao">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="inicio" class="hero-section-luxury">
+        <div class="slogan-box">
+            <h1>Estilo é Cuidado. <br><span>Cuidado é Atitude.</span></h1>
+            <p class="sub-slogan">Desde 2012 mandando a régua máxima e cuidando do visual da rapaziada com quem entende do assunto.</p>
+            <a href="#agendador-direto" class="btn-agendar-vermelho">Escolher meu corte</a>
+        </div>
+    </div>
+
+    <section id="servicos">
+        <div class="section-header">
+            <h2>O Que Vamos Lançar Hoje?</h2>
+            <p>Escolha a sua categoria</p>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filtrarServicos('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="filtrarServicos('cabelo', this)">Cabelo</button>
+            <button class="filter-btn" onclick="filtrarServicos('barba', this)">Barba</button>
+            <button class="filter-btn" onclick="filtrarServicos('combo', this)">Combos & Extras</button>
+        </div>
+        
+        <div class="grid-servicos">
+            <div class="card-servico" data-categoria="cabelo">
+                <div class="servico-header-info">
+                    <h3>Corte Tradicional</h3>
+                    <span class="servico-preco">--</span>
+                </div>
+                <p>Aquele corte clássico feito na tesoura ou máquina, ajustado perfeitamente pro seu estilo de rosto.</p>
+            </div>
+            
+            <div class="card-servico" data-categoria="barba">
+                <div class="servico-header-info">
+                    <h3>Barba Completa</h3>
+                    <span class="servico-preco">--</span>
+                </div>
+                <p>Barba feita na navalha com direito a toalha e produtos certos pra não irritar a pele.</p>
+            </div>
+            
+            <div class="card-servico" data-categoria="cabelo">
+                <div class="servico-header-info">
+                    <h3>Mandar o Degradê</h3>
+                    <span class="servico-preco">--</span>
+                </div>
+                <p>Fade perfeito, com transição bem limpa e disfarçada. Sem marcação nenhuma.</p>
+            </div>
+            
+            <div class="card-servico" data-categoria="combo">
+                <div class="servico-header-info">
+                    <h3>Sobrancelha</h3>
+                    <span class="servico-preco">--</span>
+                </div>
+                <p>Alinhamento e limpeza cirúrgica na navalha pra dar aquele talento no olhar.</p>
+            </div>
+
+            <div class="card-servico" data-categoria="combo">
+                <div class="servico-header-info">
+                    <h3>Fazer o Pezinho</h3>
+                    <span class="servico-preco">--</span>
+                </div>
+                <p>Retoque rápido nos contornos pra manter o visual na régua até o próximo corte.</p>
+            </div>
+        </div>
+
+        <div class="simulador-box" id="agendador-direto">
+            <h3>Selecione o que você quer agendar:</h3>
+            <div class="simulador-selectors">
+                <div class="select-group">
+                    <label>Qual o serviço?</label>
+                    <select id="select-servico" onchange="atualizarBotao()">
+                        <option value="Corte">Só o Corte</option>
+                        <option value="Barba">Só a Barba</option>
+                        <option value="Corte e Barba">Combo (Corte + Barba)</option>
+                        <option value="Sobrancelha / Outros">Outros Serviços</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label>Qual a melhor época?</label>
+                    <select id="select-dia" onchange="atualizarBotao()">
+                        <option value="Início da Semana (Seg a Qua)">Começo da semana (Seg a Qua)</option>
+                        <option value="Fim da Semana (Qui a Sex)">Final de semana (Qui a Sex)</option>
+                        <option value="Sábado">Sábado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="simulador-resultado">
+                <a id="link-whatsapp-dinamico" href="https://wa.me/5519997574534" target="_blank" class="btn-agendar-vermelho">Chamar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" style="border-top: 1px solid var(--borda);">
+        <div class="grid-sobre">
+            <div class="sobre-info">
+                <h3>Tradição Forte <span style="color: var(--vermelho);">Desde 2012</span></h3>
+                <p>A <strong>Fino Trato Barbearia</strong> tá na pista desde 2012 mandando só os cortes mais brabos pra quem curte atenção em cada detalhe.</p>
+                <p>Aqui não tem firula: o ambiente é firmeza, a resenha é garantida e o serviço é feito por quem realmente domina a navalha.</p>
+            </div>
+            
+            <div class="box-horarios">
+                <h4>Horários de Atendimento</h4>
+                <ul class="lista-horarios">
+                    <li><span>Segunda a Sexta</span> <span>08:00 — 19:00</span></li>
+                    <li><span>Sábado</span> <span>08:00 — 18:00</span></li>
+                    <li><span>Domingo</span> <span>Fechado</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer id="localizacao">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>Fino Trato</h5>
+                <p>Garantindo sua autoestima e o visual alinhado desde 2012.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h5>Onde Fica</h5>
+                <p>Av. Pedro Degrecci Junior, 290<br>Campinas - SP</p>
+            </div>
+            
+            <div class="footer-col">
+                <h5>Contatos</h5>
+                <p>WhatsApp: <a href="https://wa.me/5519997574534" target="_blank">(19) 99757-4534</a></p>
+                <p style="margin-top: 8px;">Instagram: <a href="https://www.instagram.com/fino_trato_barbearia?igsh=MWJvMHE4OHVra3A0YQ==" target="_blank">@fino_trato_barbearia</a></p>
+            </div>
+            
+            <div class="footer-col">
+                <iframe 
+                    class="mapa-dark"
+                    src="https://maps.google.com/maps?q=Av.%20Pedro%20Degrecci%20Junior,%20290&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        
+        <div class="copyright-area">
+            © 2026 Fino Trato Barbearia. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        function filtrarServicos(categoria, elemento) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            elemento.classList.add('active');
+
+            document.querySelectorAll('.card-servico').forEach(card => {
+                if (categoria === 'todos' || card.getAttribute('data-categoria') === categoria) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function atualizarBotao() {
+            const servico = document.getElementById('select-servico').value;
+            const dia = document.getElementById('select-dia').value;
+            const textoMensagem = `Salve! Queria mandar aquele *${servico}* mais ou menos pro *${dia}*. Tem vaga disponível mano?`;
+            const linkWhatsApp = `https://wa.me/5519997574534?text=${encodeURIComponent(textoMensagem)}`;
+            
+            document.getElementById('link-whatsapp-dinamico').setAttribute('href', linkWhatsApp);
+        }
+
+        // Inicia o botão com o texto correto
+        atualizarBotao();
+    </script>
+
+</body>
+</html>
